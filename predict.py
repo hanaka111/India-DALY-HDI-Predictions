@@ -4,8 +4,8 @@ import pandas as pd
 years = np.array([2001, 2011, 2021])
 hdi_cols = ["2001 HDI", "HDI 2011", "HDI 2021"]
 
-# load data directly from your CSV
-df = pd.read_csv("India Data - Total Data Sheet Final (1).csv")
+# load data directly from CSV
+df = pd.read_csv("India_Data_Total_Data_Sheet.csv")
 
 
 def predict_hdi_2031(row):
@@ -45,7 +45,7 @@ df["DALY Injury 2031"] = df.apply(
     predict_daly_linear, axis=1, cols=["2001 DALY Inj", "2011 DALY Inj", "2021 DALY Inj"]
 )
 
-# save and print one combined summary without repeating HDI
+# save and print one complete summary 
 results_cols = ["Area Name", "HDI 2031", "DALY Comm 2031", "DALY NCD 2031", "DALY Injury 2031"]
 results = df[results_cols].copy()
 results.to_csv("predictions_2031.csv", index=False)
